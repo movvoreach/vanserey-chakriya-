@@ -9,7 +9,7 @@ npm run build    # creates dist/, ready for Vercel or any static host
 ```
 
 ## Invite a guest by name
-Open `https://your-site/?links`, type the guest's name and tap ផ្ញើ. On a phone this opens the share menu (Telegram, Messenger and so on); otherwise the invitation is copied. No names are stored.
+Open `https://your-site/?links`, type the guest's name and tap ផ្ញើ. On a phone this opens the share menu (Telegram, Messenger and so on); otherwise the link is copied. No names are stored.
 
 By hand: Add `?to=` and the name to the link: `https://your-site/?to=លោក+សុខ+ដារ៉ា`. Without it the card says "ភ្ញៀវកិត្តិយស".
 
@@ -30,7 +30,7 @@ By hand: Add `?to=` and the name to the link: `https://your-site/?to=លោក+�
 `data-enter="flip | zoom | slide"` on a screen picks its page transition. `v-reveal`, `v-reveal:left`, `:right`, `:zoom`, `:flip` and `:fade` animate a part each time it comes into view. Guests who set their phone to reduce motion see everything without animation.
 
 ## Gift QR
-`src/assets/khqr-card.png` is shown on the gift screen and `khqr-full.jpg` is what guests save. Replace both together, and test the new code with a bank app. The site cannot check payments: "ខ្ញុំបានផ្ញើចំណងដៃ" only opens Telegram so the guest can send a receipt, and the groom confirms it in his bank app. To remove the screen, delete `<GiftSection />` from `src/App.vue`.
+`src/assets/khqr-card.png` is shown in the payment sheet on the gift screen and `khqr-full.jpg` is what guests save. Replace both together, and test the new code with a bank app. The site cannot check payments: "ខ្ញុំបានផ្ញើចំណងដៃ" only opens Telegram so the guest can send a receipt, and the groom confirms it in his bank app. To remove the screen, delete `<GiftSection />` from `src/App.vue`.
 
 ## Music
 Music starts when the guest taps the envelope button, because browsers block sound before a tap. The round button (bottom right on phones, top right on larger screens) turns it off and on. `music.m4a` is the sound taken from `music.mp4`; the video itself is not part of the site.

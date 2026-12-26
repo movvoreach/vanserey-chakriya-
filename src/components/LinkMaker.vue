@@ -12,16 +12,20 @@ const canShare = typeof navigator.share === 'function'
 const local = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)
 const site = local ? wedding.siteUrl : location.origin
 const guest = computed(() => name.value.trim())
-const message = computed(() => `សូមគោរពអញ្ជើញ ${guest.value} ចូលរួម${wedding.title} ${wedding.groom.short} និង ${wedding.bride.short} នៅ${wedding.date}។\n${site}/?to=${encodeURIComponent(guest.value)}`)
+// Khmer letters stay readable and spaces become +. Everything else is escaped, because chat apps can cut a link
+// at punctuation; the invisible spaces some Khmer keyboards add are dropped for the same reason
+// (but not U+200D, which joins family emoji).
+const escape = (c) => encodeURIComponent(c).replace(/[!'()*.~_-]/g, (x) => '%' + x.charCodeAt(0).toString(16).toUpperCase())
+const link = computed(() => `${site}/?to=${guest.value.replace(/[\u200B\u2060\uFEFF]/g, '').replace(/\s+/g, ' ').replace(/[^\p{L}\p{M}\p{N} ]/gu, escape).replaceAll(' ', '+')}`)
 
 async function copy() {
   if (!guest.value) return input.value.focus()
-  try { await navigator.clipboard.writeText(message.value); status.value = 'copied' } catch { status.value = 'failed' }
+  try { await navigator.clipboard.writeText(link.value); status.value = 'copied' } catch { status.value = 'failed' }
 }
 async function send() {
   if (!guest.value) return input.value.focus()
   if (!canShare) return copy()
-  try { await navigator.share({ text: message.value }) } catch (e) { if (e.name !== 'AbortError') copy() }
+  try { await navigator.share({ text: link.value }) } catch (e) { if (e.name !== 'AbortError') copy() }
 }
 </script>
 
@@ -36,6 +40,7 @@ async function send() {
         <button v-if="canShare" class="btn" type="submit"><Send :size="20" />ផ្ញើ</button>
         <button class="btn" :class="{ ghost: canShare }" :type="canShare ? 'button' : 'submit'" @click="canShare && copy()"><component :is="status === 'copied' ? Check : Copy" :size="20" />{{ status === 'copied' ? 'បានចម្លង! ឥឡូវ Paste ទៅភ្ញៀវ' : 'ចម្លង' }}</button>
       </form>
+      <p v-if="guest" class="link">{{ link }}</p>
       <p v-if="status === 'failed'" class="warn" role="alert">ចម្លងមិនបានទេ។ សូមបើកទំព័រនេះក្នុង Safari ឬ Chrome។</p>
     </article>
   </main>
