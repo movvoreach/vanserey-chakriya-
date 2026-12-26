@@ -127,7 +127,6 @@ main:focus { outline: none; }
 .stage { width: 100%; max-width: 720px; margin: auto; text-align: center; }
 .cream { background: var(--cream) url('./assets/damask-light.svg') center / 140px; }
 .blue { background: var(--blue-soft) url('./assets/damask-blue.svg') center / 140px; }
-.stage { filter: opacity(var(--leave, 1)); }
 .stage > h2, .stage > h3 { color: var(--gold-ink); }
 /* flowers from the printed card, down both sides */
 .floral { isolation: isolate; background: #f6f0e6; }
