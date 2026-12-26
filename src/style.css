@@ -43,8 +43,8 @@ main:focus { outline: none; }
 .cover { position: absolute; inset: 0; z-index: 2; display: grid; overflow: auto; background: var(--blue-soft) url('./assets/damask-blue.svg') center / 140px; text-align: center; }
 .cover-card { position: relative; isolation: isolate; overflow: hidden; width: min(100vw, max(60svh, 340px)); min-height: 100svh; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: center; background: var(--cream); }
 .cover-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 0; transform-origin: 60% 30%; animation: breathe 14s ease-in-out infinite alternate; }
-@keyframes breathe { from { transform: scale(1.12); } to { transform: scale(1.26); } }
-.cover-card::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#faf3e5b3 8%, #faf3e500 27%, #faf3e500 48%, #faf3e5e6 72%, #faf3e5); }
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.06); } }
+.cover-card::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#faf3e566 8%, #faf3e500 22%, #faf3e500 58%, #faf3e5e6 78%, #faf3e5); }
 .roof { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: auto; overflow: visible; animation: roof-in 1.2s ease-out both; }
 @keyframes roof-in { from { transform: translateY(-60%); opacity: 0; } }
 .vine { animation: swing 5s ease-in-out infinite alternate; }

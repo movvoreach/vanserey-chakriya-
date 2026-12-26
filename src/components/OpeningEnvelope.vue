@@ -10,7 +10,7 @@ import Corners from './art/Corners.vue'
 import Medallion from './art/Medallion.vue'
 import Petals from './art/Petals.vue'
 import Roof from './art/Roof.vue'
-import photo from '../assets/white-portrait.jpg'
+import photo from '../assets/cover-portrait.jpg'
 
 // reveal: the page behind may start its own entrance; done: the envelope is finished
 const emit = defineEmits(['reveal', 'done'])

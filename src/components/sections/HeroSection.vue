@@ -4,7 +4,7 @@ import { wedding } from '../../data/wedding.js'
 import HeartSparkle from '../art/HeartSparkle.vue'
 import Lotus from '../art/Lotus.vue'
 import Petals from '../art/Petals.vue'
-import photo from '../../assets/khmer-close.jpg'
+import photo from '../../assets/hero-close.jpg'
 
 defineProps({ live: Boolean })
 </script>
