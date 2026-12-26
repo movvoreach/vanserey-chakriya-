@@ -40,8 +40,7 @@ When a guest confirms, `api/rsvp.js` sends the answer to the groom's Telegram th
 
 Set up once:
 1. In Telegram, open @BotFather, send `/newbot`, and keep the token secret.
-2. The person who receives RSVPs opens the new bot and taps Start.
-3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number after `"chat":{"id":`.
-4. In Vercel, Settings > Environment Variables, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then redeploy.
+2. Run `npm run bot` and paste the token. It adds the wedding details, finds the chat ID and sends a test message. The token is not saved.
+3. In Vercel, Settings > Environment Variables, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then redeploy.
 
 Never put the token in this repository. If it leaks, send `/revoke` to @BotFather. `npm run dev` does not run the function, so local previews show the fallback button.
