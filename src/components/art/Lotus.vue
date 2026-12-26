@@ -1,7 +1,7 @@
 <script setup>
-import left from './assets/white-portrait.jpg'
-import center from './assets/khmer-lean.jpg'
-import right from './assets/white-heart.jpg'
+import left from '../../assets/white-portrait.jpg'
+import center from '../../assets/khmer-lean.jpg'
+import right from '../../assets/white-heart.jpg'
 import Medallion from './Medallion.vue'
 
 const side = 'M4 58C70 62 118 92 134 128 140 172 162 222 198 252 104 248 8 186 4 58Z'

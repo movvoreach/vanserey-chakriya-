@@ -7,3 +7,6 @@ Thumbs.db
 
 # Reference clip from another company, not part of this site
 src/video/
+
+# Source video of the song; the site only uses music.m4a
+src/assets/music.mp4

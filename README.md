@@ -1,36 +1,34 @@
 # vanserey-chakriya-wedding
 
-Wedding invitation for Vanserey & Chakriya, 13 February 2027.
-
-A Vue 3 + Vite site based on the printed card. Needs Node.js 18+.
+Khmer wedding invitation, 13 February 2027. Vue 3 (Composition API), Vite, GSAP and Lucide icons. Frontend only: no backend, no database. Needs Node.js 20+.
 
 ```bash
 npm install
 npm run dev      # local preview, usually http://localhost:5173
-npm run build    # creates dist/, ready to upload to any static host
+npm run build    # creates dist/, ready for Vercel or any static host
 ```
 
 ## Invite a guest by name
-Add `?to=` and the guest's name to the link, for example `https://your-site/?to=លោក សុខ ដារ៉ា`.
-Without it, the card shows "ភ្ញៀវកិត្តិយស".
+Add `?to=` and the name to the link: `https://your-site/?to=លោក+សុខ+ដារ៉ា`. Without it the card says "ភ្ញៀវកិត្តិយស".
 
-## Change the details
-- Names, parents, date, address, phone numbers, map link and program: `src/wedding.js`
-- Invitation wording (including the lunar/solar date sentence and the English text): `src/App.vue`
-- Page title and link-preview text: `index.html`
-- Photos: replace the files in `src/assets/`, keeping the same names
-- Route map: `src/RouteMap.vue`
+## Where things are
+| To change | Edit |
+|---|---|
+| Names, parents, date, address, phones, map, program | `src/data/wedding.js` |
+| Invitation wording | `src/components/sections/InvitationSection.vue` |
+| Opening envelope and its timing | `src/components/OpeningEnvelope.vue` |
+| Each screen | `src/components/sections/` |
+| Ornaments (Angkor Wat, roof, flowers, seal, route map) | `src/components/art/` |
+| Scroll, reveal and page-transition animation | `src/composables/motion.js` |
+| Colours (top of the file) and layout | `src/style.css` |
+| Photos | `src/assets/` (replace a file, keep its name) |
+| Background music | Replace `src/assets/music.m4a`, or add another audio file and change its name in `src/composables/music.js` |
+| Page title and link-preview text | `index.html` |
 
-Fonts load from Google Fonts, so guests need an internet connection.
+`data-enter="flip | zoom | slide"` on a screen picks its page transition. `v-reveal`, `v-reveal:left`, `:right`, `:zoom`, `:flip` and `:fade` animate a part each time it comes into view. Guests who set their phone to reduce motion see everything without animation.
 
-## Opening animation
-Cover, then doors with the couple's initials, then the lotus photos. Guests press "បើកសំបុត្រ" once; tapping the doors opens them sooner.
-Timing is in `openCover` / `openDoors` in `src/App.vue`, the initials are in `src/Medallion.vue`, and the three petal photos are in `src/Lotus.vue`.
-Guests whose phone is set to reduce motion go straight to the invitation.
+## Music
+Music starts when the guest taps the envelope button, because browsers block sound before a tap. The round button (bottom right on phones, top right on larger screens) turns it off and on. `music.m4a` is the sound taken from `music.mp4`; the video itself is not part of the site.
 
-Angkor Wat is drawn in `src/angkor.js` and used on the cover, the doors and the countdown sunrise (`src/Sunrise.vue`). Its colours are `--stone` and `--carving` in `src/style.css`.
-
-## Screens
-After the doors, the page is 12 full screens that snap into place. Each is a `<section class="screen …">` in `src/App.vue`; `flip`, `zoom` or `slide` picks how it arrives.
-
-The cover uses `khmer-embrace.jpg` with `src/Roof.vue` and `src/Bouquet.vue`; the sparkling heart is `src/HeartSparkle.vue`.
+## RSVP
+The site cannot store or send replies. After a guest confirms, it prepares a Khmer message they send by SMS to the first number in `wedding.phones`, or copy into any chat app.

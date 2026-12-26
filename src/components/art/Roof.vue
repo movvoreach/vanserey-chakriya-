@@ -18,7 +18,7 @@ const vines = [[6, 96, 88, 10, 9], [30, 100, 58, -8, 6], [58, 74, 40, 8, 5], [92
   <svg class="roof" viewBox="0 0 400 200" aria-hidden="true">
     <defs>
       <pattern id="tiles" width="14" height="12" patternUnits="userSpaceOnUse">
-        <rect width="14" height="12" fill="#5f1a18" /><path d="M0 0A7 8 0 0 0 14 0M-7 6A7 8 0 0 0 7 6A7 8 0 0 0 21 6" fill="#7d2723" stroke="#c98d46" stroke-width=".7" />
+        <rect width="14" height="12" fill="#4f7596" /><path d="M0 0A7 8 0 0 0 14 0M-7 6A7 8 0 0 0 7 6A7 8 0 0 0 21 6" fill="#6d95b6" stroke="#ecd08f" stroke-width=".7" />
       </pattern>
       <linearGradient id="roof-gold" x1="0" x2="1"><stop offset="0" stop-color="#f3d998" /><stop offset=".3" stop-color="#b9812f" /><stop offset=".5" stop-color="#ffedb8" /><stop offset=".7" stop-color="#b9812f" /><stop offset="1" stop-color="#f3d998" /></linearGradient>
     </defs>
@@ -28,9 +28,9 @@ const vines = [[6, 96, 88, 10, 9], [30, 100, 58, -8, 6], [58, 74, 40, 8, 5], [92
       <path v-for="(l, k) in v.leaves" :key="k" :transform="l.t" :fill="l.c" stroke="#24401f" stroke-width=".4" d="M0 0C-6 -4 -6 -12 0 -17 6 -12 6 -4 0 0Z" />
       <g :transform="`translate(${v.bloom[0]} ${v.bloom[1]})`"><path v-for="k in 3" :key="k" :transform="`rotate(${k * 120 + 180})`" d="M0 0C-7 -2 -7 -9 0 -11 7 -9 7 -2 0 0Z" fill="#f4d160" stroke="#b98a24" stroke-width=".6" /><circle r="2.6" fill="#d9a02e" /></g>
     </g></g>
-    <path :d="edge" fill="none" stroke="#4a1512" stroke-width="11" /><path :d="edge" fill="none" stroke="url(#roof-gold)" stroke-width="7.500" />
-    <path :d="edge" fill="none" stroke="#6b3413" stroke-width="2.6" stroke-dasharray="0 6" stroke-linecap="round" />
-    <g fill="url(#roof-gold)" stroke="#5a2a12" stroke-width=".8">
+    <path :d="edge" fill="none" stroke="#6b4a12" stroke-width="11" /><path :d="edge" fill="none" stroke="url(#roof-gold)" stroke-width="7.500" />
+    <path :d="edge" fill="none" stroke="#7d5a16" stroke-width="2.6" stroke-dasharray="0 6" stroke-linecap="round" />
+    <g fill="url(#roof-gold)" stroke="#6b4a12" stroke-width=".8">
       <path v-for="[x, y, s] in [[48, 82, 1], [100, 61, 1], [156, 35, -1], [244, 35, 1], [300, 61, -1], [352, 82, -1]]" :key="x" :transform="`translate(${x} ${y}) scale(${s} 1)`" d="M-9 -6C-2 -10 8 -6 9 3 10 12 0 15 -3 9 -5 4 1 1 3 5 5 1 0 -3 -9 -6Z" />
       <path d="M200 34C191 26 192 16 200 2 208 16 209 26 200 34Z" />
     </g>

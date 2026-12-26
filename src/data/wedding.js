@@ -1,7 +1,7 @@
 // ព័ត៌មានទាំងអស់យកចេញពីធៀបការ — all wording and details come from the printed card.
 export const wedding = {
   title: 'សិរីមង្គលអាពាហ៍ពិពាហ៍',
-  groom: { short: 'វណ្ណសិរី', full: 'ថេង វណ្ណសិរី', en: 'Vanserey' },
+  groom: { short: 'វណ្ណសិរី', full: 'ថេង វណ្ណសិរី', en: 'Vannserry' },
   bride: { short: 'ចរិយា', full: 'ញឹម ចរិយា', en: 'Chakriya' },
   start: '2027-02-13T16:00:00+07:00',
   date: 'ថ្ងៃសៅរ៍ ទី១៣ ខែកុម្ភៈ ឆ្នាំ២០២៧',
@@ -11,6 +11,7 @@ export const wedding = {
   venue: 'គេហដ្ឋានខាងប្រុស',
   address: 'ភូមិកំប៉ោរ ឃុំបឹងត្រាញ់ខាងត្បូង ស្រុកសំរោង ខេត្តតាកែវ',
   mapUrl: 'https://maps.app.goo.gl/pSw4UaWVgNRJDbah6',
+  mapPoint: '11.1039425,104.6992343', // the spot the card's QR code opens
   phones: ['012 477 719', '095 965 193', '098 627 199'],
 }
 
@@ -45,3 +46,16 @@ export const program = [
     ],
   },
 ]
+
+// បន្ថែមឈ្មោះភ្ញៀវក្នុង link៖ ?to=ឈ្មោះភ្ញៀវ
+export const invitedName = new URLSearchParams(location.search).get('to')?.trim().slice(0, 80) ?? ''
+export const guest = invitedName || 'ភ្ញៀវកិត្តិយស'
+
+const stamp = new Date(wedding.start).toISOString().replace(/[-:]|\.\d+/g, '')
+export const calendarUrl = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+  action: 'TEMPLATE',
+  text: `${wedding.title} ${wedding.groom.short} និង ${wedding.bride.short}`,
+  dates: `${stamp}/${stamp}`,
+  location: `${wedding.venue} ${wedding.address}`,
+  details: wedding.mapUrl,
+})
