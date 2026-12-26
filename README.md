@@ -1,6 +1,6 @@
 # vanserey-chakriya-wedding
 
-Khmer wedding invitation, 13 February 2027. Vue 3 (Composition API), Vite, GSAP and Lucide icons. Frontend only: no backend, no database. Needs Node.js 20+.
+Khmer wedding invitation, 13 February 2027. Vue 3 (Composition API), Vite, GSAP and Lucide icons. No database; one small Vercel Function (`api/rsvp.js`) sends RSVPs to Telegram. Needs Node.js 20+.
 
 ```bash
 npm install
@@ -9,7 +9,9 @@ npm run build    # creates dist/, ready for Vercel or any static host
 ```
 
 ## Invite a guest by name
-Add `?to=` and the name to the link: `https://your-site/?to=លោក+សុខ+ដារ៉ា`. Without it the card says "ភ្ញៀវកិត្តិយស".
+Open `https://your-site/?links`, type the guest's name and tap ផ្ញើ. On a phone this opens the share menu (Telegram, Messenger and so on); otherwise the invitation is copied. No names are stored.
+
+By hand: Add `?to=` and the name to the link: `https://your-site/?to=លោក+សុខ+ដារ៉ា`. Without it the card says "ភ្ញៀវកិត្តិយស".
 
 ## Where things are
 | To change | Edit |
@@ -34,4 +36,12 @@ Add `?to=` and the name to the link: `https://your-site/?to=លោក+សុខ+
 Music starts when the guest taps the envelope button, because browsers block sound before a tap. The round button (bottom right on phones, top right on larger screens) turns it off and on. `music.m4a` is the sound taken from `music.mp4`; the video itself is not part of the site.
 
 ## RSVP
-The site cannot store or send replies. After a guest confirms, a button opens a Telegram chat with `wedding.telegram` (in `src/data/wedding.js`) with the Khmer message already typed, and the guest taps send. The message is also copied so it can be pasted into any chat app.
+When a guest confirms, `api/rsvp.js` sends the answer to the groom's Telegram through a bot. Nothing is stored. If the bot is not set up or cannot be reached, the guest instead gets a button that opens a chat with `wedding.telegram` with the message already typed.
+
+Set up once:
+1. In Telegram, open @BotFather, send `/newbot`, and keep the token secret.
+2. The person who receives RSVPs opens the new bot and taps Start.
+3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number after `"chat":{"id":`.
+4. In Vercel, Settings > Environment Variables, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then redeploy.
+
+Never put the token in this repository. If it leaks, send `/revoke` to @BotFather. `npm run dev` does not run the function, so local previews show the fallback button.

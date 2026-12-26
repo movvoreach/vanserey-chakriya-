@@ -281,6 +281,14 @@ sup { line-height: 0; }
 .rsvp .sheet { max-width: 520px; }
 .rsvp form { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
 .rsvp form > label, .rsvp legend, .stepper > span { font-weight: 700; color: var(--gold-ink); }
+.maker { display: grid; align-items: center; min-height: 100svh; padding: 20px 12px; }
+.maker .sheet { max-width: 480px; }
+.maker h1 { margin-bottom: 20px; font-size: clamp(1.3rem, 6vw, 1.8rem); color: var(--gold-ink); }
+.maker form { display: grid; gap: 12px; text-align: left; }
+.maker label { font-weight: 700; color: var(--gold-ink); }
+.maker input { width: 100%; min-height: 56px; padding: 8px 16px; border: 1px solid #a98a4b; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 1.2rem; }
+.maker .btn { min-height: 54px; border-radius: 27px; font-size: 1.1rem; }
+.maker .warn { margin-top: 12px; color: #9b2c1f; }
 #guest-name { width: 100%; min-height: 48px; padding: 8px 14px; border: 1px solid #a98a4b; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
 .rsvp fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0; padding: 0; border: 0; }
 .rsvp fieldset label { position: relative; cursor: pointer; }
@@ -296,6 +304,9 @@ sup { line-height: 0; }
 .rsvp form .btn { margin-top: 12px; }
 .rsvp-thanks { outline: none; }
 .rsvp-thanks blockquote { margin: 10px 0; padding: 12px 16px; border: 1px solid var(--blue); border-radius: 6px; background: var(--blue-soft); }
+.rsvp form .btn:disabled { opacity: .65; cursor: progress; }
+.rsvp-thanks .sent { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-weight: 700; color: var(--blue-ink); }
+.rsvp-thanks .sent svg { flex: none; }
 .rsvp-thanks .actions { margin-top: 16px; }
 .edit { margin-top: 12px; padding: 8px; border: 0; background: none; color: var(--blue-ink); text-decoration: underline; text-underline-offset: 5px; }
 

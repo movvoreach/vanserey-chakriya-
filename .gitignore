@@ -10,3 +10,7 @@ src/video/
 
 # Source video of the song; the site only uses music.m4a
 src/assets/music.mp4
+
+# Secrets such as the Telegram bot token
+.env
+.env.*
