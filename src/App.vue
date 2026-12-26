@@ -11,6 +11,7 @@ import CountdownSection from './components/sections/CountdownSection.vue'
 import ScheduleSection from './components/sections/ScheduleSection.vue'
 import LocationSection from './components/sections/LocationSection.vue'
 import RsvpSection from './components/sections/RsvpSection.vue'
+import GiftSection from './components/sections/GiftSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 import FooterSection from './components/sections/FooterSection.vue'
 
@@ -47,6 +48,7 @@ onUnmounted(() => { stop?.(); page.classList.remove('locked') })
       <ScheduleSection />
       <LocationSection />
       <RsvpSection />
+      <GiftSection />
       <ContactSection />
       <FooterSection />
     </main>

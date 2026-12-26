@@ -12,6 +12,7 @@ export const wedding = {
   address: 'ភូមិកំប៉ោរ ឃុំបឹងត្រាញ់ខាងត្បូង ស្រុកសំរោង ខេត្តតាកែវ',
   mapUrl: 'https://maps.app.goo.gl/pSw4UaWVgNRJDbah6',
   mapPoint: '11.1039425,104.6992343', // the spot the card's QR code opens
+  telegram: 'Rey266481', // receives the RSVP messages
   phones: ['012 477 719', '095 965 193', '098 627 199'],
 }
 

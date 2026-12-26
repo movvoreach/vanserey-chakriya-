@@ -27,8 +27,11 @@ Add `?to=` and the name to the link: `https://your-site/?to=លោក+សុខ+
 
 `data-enter="flip | zoom | slide"` on a screen picks its page transition. `v-reveal`, `v-reveal:left`, `:right`, `:zoom`, `:flip` and `:fade` animate a part each time it comes into view. Guests who set their phone to reduce motion see everything without animation.
 
+## Gift QR
+`src/assets/khqr-card.png` is shown on the gift screen and `khqr-full.jpg` is what guests save. Replace both together, and test the new code with a bank app. The site cannot check payments: "ខ្ញុំបានផ្ញើចំណងដៃ" only opens Telegram so the guest can send a receipt, and the groom confirms it in his bank app. To remove the screen, delete `<GiftSection />` from `src/App.vue`.
+
 ## Music
 Music starts when the guest taps the envelope button, because browsers block sound before a tap. The round button (bottom right on phones, top right on larger screens) turns it off and on. `music.m4a` is the sound taken from `music.mp4`; the video itself is not part of the site.
 
 ## RSVP
-The site cannot store or send replies. After a guest confirms, it prepares a Khmer message they send by SMS to the first number in `wedding.phones`, or copy into any chat app.
+The site cannot store or send replies. After a guest confirms, a button opens a Telegram chat with `wedding.telegram` (in `src/data/wedding.js`) with the Khmer message already typed, and the guest taps send. The message is also copied so it can be pasted into any chat app.
